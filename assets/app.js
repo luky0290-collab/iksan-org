@@ -1,6 +1,6 @@
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbxjxx2yjZ5mRA49DoGElAjbKzwhVKJQ0AtEhNJe60rxCUosJSBAw_0A2O9TurADrych/exec';
-  var HASH = '6c5fe3eafdfb71ca43fc8077ad7f9512bfb708d4862a49e7bc9018caae5c7205';
+  var HASH = 'dec5e4fac8fef9420b2e77ae41b213007665fa750740c98b9133c1fa7b9cc8c1';
   var MODE = document.documentElement.dataset.mode; // 'm' or 'pc'
   var ua = navigator.userAgent;
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
