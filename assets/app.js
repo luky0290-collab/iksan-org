@@ -79,5 +79,10 @@
   $('openNow').onclick = function () { show('none'); openApp(); };
   var o2 = $('openNow2'); if (o2) o2.onclick = function () { show('none'); openApp(); };
 
-  if (code()) afterGate(); else { show('gf'); setTimeout(function () { $('gIn').focus(); }, 50); }
+  (async function () {
+    var c = code();
+    if (c && await sha(c) === HASH) { afterGate(); return; }
+    try { localStorage.removeItem('acc'); } catch (x) {}
+    show('gf'); setTimeout(function () { $('gIn').focus(); }, 50);
+  })();
 })();
