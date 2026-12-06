@@ -1,7 +1,5 @@
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbxjxx2yjZ5mRA49DoGElAjbKzwhVKJQ0AtEhNJe60rxCUosJSBAw_0A2O9TurADrych/exec';
-  var HASH = 'dec5e4fac8fef9420b2e77ae41b213007665fa750740c98b9133c1fa7b9cc8c1';
-  var MODE = document.documentElement.dataset.mode; // 'm' or 'pc'
   var ua = navigator.userAgent;
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
@@ -21,9 +19,12 @@
   }
   function code() { try { return localStorage.getItem('acc') || ''; } catch (e) { return ''; } }
 
-  async function sha(t) {
-    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
-    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  // 비밀번호는 이 페이지에 두지 않고 구글 서버(doPost)에서 확인합니다
+  async function verify(v) {
+    try {
+      var r = await fetch(EXEC, { method: 'POST', body: JSON.stringify({ code: v }) });
+      return await r.json();
+    } catch (e) { return { ok: false, msg: '인터넷 연결을 확인한 뒤 다시 해 주세요' }; }
   }
 
   function openApp() {
@@ -65,8 +66,13 @@
 
   $('gf').onsubmit = async function (e) {
     e.preventDefault();
-    var v = $('gIn').value.trim();
-    if (await sha(v) !== HASH) { $('gErr').textContent = '비밀번호가 맞지 않습니다'; $('gIn').select(); return; }
+    var v = $('gIn').value.trim(), b = $('gf').querySelector('button');
+    if (!v) return;
+    b.disabled = true; $('gErr').textContent = '확인하는 중…';
+    var r = await verify(v);
+    b.disabled = false;
+    if (!r.ok) { $('gErr').textContent = r.msg || '비밀번호가 맞지 않습니다'; $('gIn').select(); return; }
+    $('gErr').textContent = '';
     try { localStorage.setItem('acc', v); } catch (x) {}
     afterGate();
   };
@@ -81,7 +87,7 @@
 
   (async function () {
     var c = code();
-    if (c && await sha(c) === HASH) { afterGate(); return; }
+    if (c && (await verify(c)).ok) { afterGate(); return; }
     try { localStorage.removeItem('acc'); } catch (x) {}
     show('gf'); setTimeout(function () { $('gIn').focus(); }, 50);
   })();
