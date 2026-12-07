@@ -30,7 +30,8 @@
   function openApp() {
     document.body.classList.add('running');
     var f = document.createElement('iframe');
-    f.src = EXEC + '?k=' + encodeURIComponent(code());
+    var z = document.documentElement.getAttribute('data-zone');
+    f.src = EXEC + '?k=' + encodeURIComponent(code()) + (z ? '&z=' + z : '');
     f.allow = 'web-share; clipboard-write';
     f.title = '익산군산지역 조직표';
     f.className = 'appframe';
