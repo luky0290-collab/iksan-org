@@ -22,11 +22,17 @@
   function code() { try { return localStorage.getItem('acc') || ''; } catch (e) { return ''; } }
 
   // 비밀번호는 이 페이지에 두지 않고 구글 서버(doPost)에서 확인합니다
-  async function verify(v) {
+  // 구글 서버가 가끔 응답을 안 주면 "확인하는 중…"에 멈추므로 15초 뒤 한 번 더 시도합니다
+  async function verify(v, again) {
+    var ac = window.AbortController ? new AbortController() : null;
+    var t = ac && setTimeout(function () { ac.abort(); }, 15000);
     try {
-      var r = await fetch(EXEC, { method: 'POST', body: JSON.stringify({ code: v }) });
+      var r = await fetch(EXEC, { method: 'POST', body: JSON.stringify({ code: v }), signal: ac && ac.signal });
       return await r.json();
-    } catch (e) { return { ok: false, msg: '인터넷 연결을 확인한 뒤 다시 해 주세요' }; }
+    } catch (e) {
+      if (!again) return verify(v, true);
+      return { ok: false, msg: '서버 응답이 없습니다. 잠시 뒤 확인을 다시 눌러 주세요' };
+    } finally { clearTimeout(t); }
   }
 
   function openApp() {
