@@ -2,12 +2,11 @@
   "id": "/iksan-org/z3/",
   "name": "3구역",
   "short_name": "3구역",
-  "description": "순복음참사랑교회 익산군산지역 조직표 · 출석체크 · 심방보고",
+  "description": "순복음참사랑교회 3구역 출석체크 · 출석현황 · 주간 보고",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#eef8df",
   "theme_color": "#2e8b2e",
   "icons": [
