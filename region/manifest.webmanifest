@@ -1,0 +1,32 @@
+{
+  "id": "/iksan-org/region/",
+  "name": "익산군산",
+  "short_name": "익산군산",
+  "description": "순복음참사랑교회 지역장용 연락처 · 1·2·3구역 이름과 전화번호",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef8df",
+  "theme_color": "#2e8b2e",
+  "icons": [
+    {
+      "src": "../assets/region-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/region-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/region-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
