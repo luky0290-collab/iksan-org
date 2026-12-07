@@ -1,4 +1,4 @@
-const C = 'iksan-z3-v2';
+const C = 'iksan-z3-v3';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', '../assets/style.css', '../assets/app.js', '../assets/logo.png', '../assets/z3-icon-192.png'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', e => {
