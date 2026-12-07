@@ -104,8 +104,14 @@
 
   (async function () {
     var c = code();
-    if (c && (await verify(c)).ok) { afterGate(); return; }
-    try { localStorage.removeItem('acc'); } catch (x) {}
-    show('gf'); setTimeout(function () { $('gIn').focus(); }, 50);
+    show('gf');
+    if (c) {
+      $('gErr').textContent = '확인하는 중…';   // 저장된 비밀번호를 확인하는 동안 빈 화면이 되지 않게
+      var r = await verify(c);
+      if (r.ok) { $('gErr').textContent = ''; afterGate(); return; }
+      $('gErr').textContent = /맞지 않/.test(r.msg || '') ? '' : (r.msg || '');
+      if (/맞지 않/.test(r.msg || '')) try { localStorage.removeItem('acc'); } catch (x) {}
+    }
+    setTimeout(function () { $('gIn').focus(); }, 50);
   })();
 })();
