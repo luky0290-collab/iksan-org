@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2구역</title>
-<meta name="theme-color" content="#2e8b2e">
+<meta name="theme-color" content="#1d3f5c">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2구역 · 앱 설치">
@@ -37,37 +37,28 @@
     <button class="btn" id="toChrome" type="button">크롬으로 열기</button>
     <button class="btn sub" id="copyUrl2" type="button">이 주소 복사하기</button>
   </section>
-  <form class="card" id="gf" hidden>
-    <div>
-      <img class="logo" src="../assets/logo.png" alt="순복음참사랑교회 Cham Sarang Church">
-      <h2>설치 비밀번호</h2>
-      <p class="note">비밀번호를 넣어야 설치할 수 있습니다</p>
-      <input id="gIn" type="password" inputmode="numeric" autocomplete="off" maxlength="20" aria-label="설치 비밀번호">
-      <div class="err" id="gErr"></div>
-      <button class="btn">확인</button>
-    </div>
-  </form>
+  
 
   <section class="card" id="install" hidden>
     <img class="icon" src="../assets/z2-icon-192.png" alt="">
     <h2>2구역</h2>
     <p class="note">휴대폰 홈 화면이나 컴퓨터 바탕화면에 설치하면 앱처럼 바로 열립니다</p>
-    <button class="btn" id="installBtn" type="button" hidden>📲 설치하기</button>
+    <button class="btn" id="installBtn" type="button" hidden>설치하기</button>
     <div class="help" id="help"></div>
-    <div class="help"><b>Windows 바탕화면 아이콘</b><p>설치 후 바탕화면에 아이콘이 없다면, Chrome 주소창에 <code>chrome://apps</code>를 입력하고 이 앱의 <b>바로가기 만들기</b> 메뉴에서 <b>바탕 화면</b>을 선택하세요. Edge는 <code>edge://apps</code>의 앱 세부 정보에서 <b>바탕 화면 바로가기 만들기</b>를 선택하세요.</p></div>
     <div class="help"><b>앱 지우는 법</b><p style="color:inherit;font-size:15px">휴대폰: 아이콘을 길게 누르고 <b>"홈 화면에서 삭제"</b>만 누르세요. 아이콘 구석에 다른 브라우저 그림이 붙어 있으면 "앱 제거"는 누르지 마세요(그 브라우저가 지워집니다).<br>컴퓨터: 앱 창 오른쪽 위 ⋮ → <b>제거</b>.</p></div>
     <button class="btn sub" id="openNow" type="button">설치하지 않고 바로 열기</button>
   </section>
 
   <section class="card" id="done" hidden>
     <img class="icon" src="../assets/z2-icon-192.png" alt="">
-    <h2>설치했습니다 ✅</h2>
+    <h2>설치했습니다 <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></h2>
     <p class="note">홈 화면의 <b>2구역</b> 아이콘을 누르세요.</p>
+    <p class="note desktop-shortcut" hidden>Windows에 바탕화면 아이콘이 보이지 않으면 Chrome의 앱 목록 또는 Edge의 앱 관리에서 바탕화면 바로가기를 만들어 주세요.</p>
     <button class="btn sub" id="openNow2" type="button">지금 바로 열기</button>
   </section>
 
   <div class="foot"><img src="../assets/logo.png" alt="순복음참사랑교회"><small>순복음참사랑교회 · 익산군산지역</small></div>
 </main>
-<script src="../assets/app.js"></script>
+<script src="../assets/app-v6.js"></script>
 </body>
 </html>

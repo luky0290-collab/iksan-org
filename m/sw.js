@@ -1,7 +1,9 @@
-const C = 'iksan-v4';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', '../assets/style.css', '../assets/app.js', '../assets/logo.png', '../assets/icon-192.png'])).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+self.addEventListener('install', event => {
+  event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    await caches.delete('iksan-v4');
+    await self.clients.claim();
+  })());
 });
